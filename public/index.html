@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Savory - Food Order Management</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="logo">
+          <span class="logo-icon"></span>
+          <span class="logo-text">SAVORY</span>
+        </div>
+        <div class="nav-links">
+          <button class="nav-link active" data-section="dashboard">
+            Dashboard
+          </button>
+          <button class="nav-link" data-section="menu">Menu</button>
+          <button class="nav-link" data-section="orders">Orders</button>
+          <button class="nav-link" data-section="customers">Customers</button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="main-container">
+      <!-- Dashboard Section -->
+      <section id="dashboard" class="section active">
+        <div class="section-header">
+          <h1 class="section-title">Dashboard</h1>
+          <p class="section-subtitle">Real-time overview of your restaurant</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card stat-primary">
+            <div class="stat-icon"></div>
+            <div class="stat-content">
+              <h3 class="stat-value" id="stat-orders">0</h3>
+              <p class="stat-label">Total Orders</p>
+            </div>
+          </div>
+          <div class="stat-card stat-success">
+            <div class="stat-icon"></div>
+            <div class="stat-content">
+              <h3 class="stat-value" id="stat-revenue">₹0</h3>
+              <p class="stat-label">Revenue</p>
+            </div>
+          </div>
+          <div class="stat-card stat-info">
+            <div class="stat-icon"></div>
+            <div class="stat-content">
+              <h3 class="stat-value" id="stat-menu">0</h3>
+              <p class="stat-label">Menu Items</p>
+            </div>
+          </div>
+          <div class="stat-card stat-warning">
+            <div class="stat-icon"></div>
+            <div class="stat-content">
+              <h3 class="stat-value" id="stat-customers">0</h3>
+              <p class="stat-label">Customers</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-content">
+          <div class="recent-orders">
+            <h2 class="content-title">Recent Orders</h2>
+            <div id="recent-orders-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Menu Section -->
+      <section id="menu" class="section">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">Menu Management</h1>
+            <p class="section-subtitle">Manage your food items</p>
+          </div>
+          <button class="btn btn-primary" onclick="openMenuModal()">
+            + Add Item
+          </button>
+        </div>
+
+        <div class="menu-grid" id="menu-grid"></div>
+      </section>
+
+      <!-- Orders Section -->
+      <section id="orders" class="section">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">Orders</h1>
+            <p class="section-subtitle">Manage all customer orders</p>
+          </div>
+          <button class="btn btn-primary" onclick="openOrderModal()">
+            + New Order
+          </button>
+        </div>
+
+        <div class="orders-container">
+          <div class="orders-list" id="orders-list"></div>
+        </div>
+      </section>
+
+      <!-- Customers Section -->
+      <section id="customers" class="section">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">Customers</h1>
+            <p class="section-subtitle">Manage customer database</p>
+          </div>
+          <button class="btn btn-primary" onclick="openCustomerModal()">
+            + Add Customer
+          </button>
+        </div>
+
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Address</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="customers-table"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- Menu Modal -->
+    <div id="menuModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Add Menu Item</h2>
+          <span class="close" onclick="closeMenuModal()">&times;</span>
+        </div>
+        <form id="menuForm" class="modal-form">
+          <input type="hidden" id="menu-id" />
+          <div class="form-group">
+            <label>Item Name</label>
+            <input type="text" id="menu-name" required />
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea id="menu-description" rows="3"></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Price (₹)</label>
+              <input type="number" id="menu-price" step="0.01" required />
+            </div>
+            <div class="form-group">
+              <label>Category</label>
+              <select id="menu-category" required>
+                <option value="Pizza">Pizza</option>
+                <option value="Burgers">Burgers</option>
+                <option value="Salads">Salads</option>
+                <option value="Desserts">Desserts</option>
+                <option value="Drinks">Drinks</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Image URL</label>
+            <input type="text" id="menu-image" />
+          </div>
+          <div class="form-actions">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              onclick="closeMenuModal()"
+            >
+              Cancel
+            </button>
+            <button type="submit" class="btn btn-primary">Save Item</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Customer Modal -->
+    <div id="customerModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Add Customer</h2>
+          <span class="close" onclick="closeCustomerModal()">&times;</span>
+        </div>
+        <form id="customerForm" class="modal-form">
+          <input type="hidden" id="customer-id" />
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="customer-name" required />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" id="customer-email" required />
+            </div>
+            <div class="form-group">
+              <label>Phone</label>
+              <input type="tel" id="customer-phone" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Address</label>
+            <textarea id="customer-address" rows="2"></textarea>
+          </div>
+          <div class="form-actions">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              onclick="closeCustomerModal()"
+            >
+              Cancel
+            </button>
+            <button type="submit" class="btn btn-primary">Save Customer</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Order Modal -->
+    <div id="orderModal" class="modal">
+      <div class="modal-content modal-large">
+        <div class="modal-header">
+          <h2>Create New Order</h2>
+          <span class="close" onclick="closeOrderModal()">&times;</span>
+        </div>
+        <form id="orderForm" class="modal-form">
+          <div class="form-group">
+            <label>Select Customer</label>
+            <select id="order-customer" required></select>
+          </div>
+          <div class="form-group">
+            <label>Delivery Address</label>
+            <textarea id="order-address" rows="2" required></textarea>
+          </div>
+          <div class="form-group">
+            <label>Select Items</label>
+            <div id="order-items-selection" class="items-selection"></div>
+          </div>
+          <div class="order-summary">
+            <div class="summary-row">
+              <span>Total:</span>
+              <span class="total-amount" id="order-total">₹0.00</span>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              onclick="closeOrderModal()"
+            >
+              Cancel
+            </button>
+            <button type="submit" class="btn btn-primary">Place Order</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
